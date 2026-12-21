@@ -16,7 +16,8 @@ import { Senal } from './mano/senal'
 import { aRecuadro, camaraAPantalla, recuadroEn, type Recuadro } from './mano/zona'
 import { COLORES, GROSORES, HERRAMIENTAS, type Fondo, type Herramienta } from './pizarra/estilos'
 import { cargarCuaderno, guardarCuaderno, hojaNueva } from './pizarra/paginas'
-import { PizarraApi, type Punto } from './pizarra/pizarraApi'
+import { DialogoLatex } from './latex/DialogoLatex'
+import { PizarraApi, type Punto, type Seleccion } from './pizarra/pizarraApi'
 import { Ayuda } from './ui/Ayuda'
 import { Barra, type EstadoCamara } from './ui/Barra'
 import { BurbujaCamara } from './ui/BurbujaCamara'
@@ -47,6 +48,8 @@ export default function App() {
   const [caraVisible, setCaraVisible] = useState(true)
   const [ayuda, setAyuda] = useState(() => !localStorage.getItem(CLAVE_AYUDA))
   const [fino, setFino] = useState<Recuadro | null>(null)
+  const [haySeleccion, setHaySeleccion] = useState(false)
+  const [formula, setFormula] = useState<Seleccion | null>(null) // diálogo "Convertir a LaTeX"
 
   // ---------- Cámara y mano ----------
   const dedo = useMemo(() => new Senal<Punto | null>(), [])
@@ -197,7 +200,7 @@ export default function App() {
     window.clearTimeout(temporizador.current)
     if (!api) return
     const c = cuaderno.current
-    c.hojas[c.actual] = { ...c.hojas[c.actual], elementos: api.getSceneElements() }
+    c.hojas[c.actual] = { ...c.hojas[c.actual], elementos: api.getSceneElements(), archivos: api.getFiles() }
     guardarCuaderno(c)
   }, [api])
 
@@ -207,6 +210,8 @@ export default function App() {
       if (estadoApp.viewBackgroundColor !== 'transparent') {
         api?.updateScene({ appState: { viewBackgroundColor: 'transparent' }, captureUpdate: CaptureUpdateAction.NEVER })
       }
+      const marcados = Object.values(estadoApp.selectedElementIds).some(Boolean)
+      setHaySeleccion((antes) => (antes === marcados ? antes : marcados))
       const v = getSceneVersion(elementos)
       if (v !== versionGuardada.current) {
         versionGuardada.current = v
@@ -233,6 +238,7 @@ export default function App() {
       if (!api || i < 0 || i >= c.hojas.length || i === c.actual) return
       guardarAhora()
       c.actual = i
+      api.addFiles(Object.values(c.hojas[i].archivos ?? {}))
       api.updateScene({
         elements: restoreElements(c.hojas[i].elementos, null),
         appState: { scrollX: 0, scrollY: 0 },
@@ -281,6 +287,7 @@ export default function App() {
           onChange={alCambiar}
           initialData={{
             elements: inicial.elementos,
+            files: inicial.archivos,
             appState: { viewBackgroundColor: 'transparent', currentItemRoughness: 0 },
           }}
           UIOptions={{ canvasActions: { changeViewBackgroundColor: false, toggleTheme: false } }}
@@ -320,12 +327,18 @@ export default function App() {
         totalHojas={totalHojas}
         irAHoja={irAHoja}
         nuevaHoja={nuevaHoja}
+        haySeleccion={haySeleccion}
+        convertirLatex={() => {
+          const sel = pizarra?.seleccion()
+          if (sel) setFormula(sel)
+        }}
         caraVisible={caraVisible}
         alternarCara={() => setCaraVisible((v) => !v)}
         abrirAyuda={() => setAyuda(true)}
       />
 
       {ayuda && <Ayuda cerrar={cerrarAyuda} />}
+      {formula && pizarra && <DialogoLatex pizarra={pizarra} seleccion={formula} cerrar={() => setFormula(null)} />}
     </div>
   )
 }

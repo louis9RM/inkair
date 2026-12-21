@@ -5,6 +5,8 @@
 import {
   CaptureUpdateAction,
   convertToExcalidrawElements,
+  exportToBlob,
+  getCommonBounds,
   newElementWith,
 } from '@excalidraw/excalidraw'
 import type { ExcalidrawElementSkeleton } from '@excalidraw/excalidraw/data/transform'
@@ -13,7 +15,7 @@ import type {
   ExcalidrawFreeDrawElement,
   FractionalIndex,
 } from '@excalidraw/excalidraw/element/types'
-import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
+import type { BinaryFileData, ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
 import { generateNKeysBetween } from 'fractional-indexing'
 import { elementoTocaCirculo } from './borrador'
 import type { Estilo } from './estilos'
@@ -22,6 +24,18 @@ export type Punto = { x: number; y: number }
 
 // "@excalidraw/math" no es importable desde fuera del paquete; se deriva el tipo del elemento.
 type LocalPoint = ExcalidrawFreeDrawElement['points'][number]
+
+/** Lo seleccionado con el mouse, listo para convertirlo en fórmula. */
+export interface Seleccion {
+  ids: string[]
+  x: number
+  y: number
+  ancho: number
+  alto: number
+  color: string
+  /** Si lo seleccionado es una fórmula ya convertida, su LaTeX (para editarla sin volver a reconocer). */
+  latex: string | null
+}
 
 /** Resumen legible de un elemento, pensado para que un agente entienda la hoja. */
 export interface ElementoResumen {
@@ -181,6 +195,71 @@ export class PizarraApi {
     document.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'z', code: 'KeyZ', ctrlKey: true, bubbles: true }),
     )
+  }
+
+  // ---------- Fórmulas LaTeX ----------
+
+  seleccion(): Seleccion | null {
+    const marcados = this.api.getAppState().selectedElementIds
+    const els = this.api.getSceneElements().filter((el) => marcados[el.id])
+    if (els.length === 0) return null
+    const [x1, y1, x2, y2] = getCommonBounds(els)
+    const latex = els.length === 1 && els[0].type === 'image' ? ((els[0].customData?.latex as string) ?? null) : null
+    // Color: el más usado entre los trazos seleccionados.
+    const cuenta = new Map<string, number>()
+    els.forEach((el) => cuenta.set(el.strokeColor, (cuenta.get(el.strokeColor) ?? 0) + 1))
+    const color = (els.length === 1 && (els[0].customData?.color as string)) || [...cuenta].sort((a, b) => b[1] - a[1])[0][0]
+    return { ids: els.map((el) => el.id), x: x1, y: y1, ancho: x2 - x1, alto: y2 - y1, color, latex }
+  }
+
+  /** Imagen PNG de lo seleccionado sobre fondo blanco, ampliada para que la IA la lea bien. */
+  async imagenDeSeleccion(sel: Seleccion): Promise<Blob> {
+    const ids = new Set(sel.ids)
+    const lado = Math.max(sel.ancho, sel.alto, 1)
+    const escala = Math.min(4, Math.max(1, 1200 / lado))
+    return exportToBlob({
+      elements: this.api.getSceneElements().filter((el) => ids.has(el.id)),
+      appState: { ...this.api.getAppState(), exportBackground: true, viewBackgroundColor: '#ffffff', exportWithDarkMode: false },
+      files: this.api.getFiles(),
+      mimeType: 'image/png',
+      exportPadding: 24,
+      getDimensions: (w: number, h: number) => ({ width: w * escala, height: h * escala, scale: escala }),
+    })
+  }
+
+  /** Reemplaza lo seleccionado por la fórmula (un solo paso de Ctrl+Z) y la deja seleccionada. */
+  reemplazarConFormula(
+    sel: Seleccion,
+    formula: { dataURL: string; ancho: number; alto: number },
+    latex: string,
+    color: string,
+  ): void {
+    const fileId = crypto.randomUUID()
+    this.api.addFiles([
+      { id: fileId, dataURL: formula.dataURL, mimeType: 'image/svg+xml', created: Date.now() } as BinaryFileData,
+    ])
+    const [imagen] = convertToExcalidrawElements([
+      {
+        type: 'image',
+        fileId: fileId as BinaryFileData['id'],
+        x: sel.x,
+        y: sel.y + Math.max(0, (sel.alto - formula.alto) / 2),
+        width: formula.ancho,
+        height: formula.alto,
+      },
+    ])
+    const nueva = { ...imagen, customData: { latex, color } }
+    const quitar = new Set(sel.ids)
+    const actuales = this.api.getSceneElementsIncludingDeleted()
+    const [indice] = generateNKeysBetween(actuales.length ? actuales[actuales.length - 1].index : null, null, 1)
+    this.api.updateScene({
+      elements: [
+        ...actuales.map((el) => (quitar.has(el.id) ? newElementWith(el, { isDeleted: true }) : el)),
+        { ...nueva, index: indice as FractionalIndex },
+      ],
+      appState: { selectedElementIds: { [nueva.id]: true } },
+      captureUpdate: CaptureUpdateAction.IMMEDIATELY,
+    })
   }
 
   // ---------- Lectura (para el agente) ----------

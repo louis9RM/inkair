@@ -8,6 +8,7 @@ Inkair usa estas librerías sin modificarlas (se instalan con `npm install`):
 | [@mediapipe/tasks-vision](https://github.com/google-ai-edge/mediapipe) | 1.5.0 | Apache-2.0 | Seguimiento de la mano (WebAssembly) |
 | [perfect-freehand](https://github.com/steveruizok/perfect-freehand) | 1.2.0 | MIT | Trazo en vivo |
 | [fractional-indexing](https://github.com/rocicorp/fractional-indexing) | 3.2.0 | CC0-1.0 | Orden de los elementos en la hoja |
+| [mathjax-full](https://github.com/mathjax/MathJax-src) | 3.2.2 | Apache-2.0 | Fórmulas LaTeX → SVG |
 | [React](https://react.dev) | 19 | MIT | Interfaz |
 
 Archivo incluido en el repositorio:
@@ -18,3 +19,6 @@ Archivo incluido en el repositorio:
 
 El filtro One Euro (`src/mano/filtroOneEuro.ts`) es una implementación propia del algoritmo de
 Casiez, Roussel y Vogel (CHI 2012).
+
+Servicio externo opcional: **Gemini API** de Google, solo al pulsar «∑ LaTeX» y con la clave del
+propio profesor. Se envía la imagen de lo seleccionado; nada más sale del navegador.

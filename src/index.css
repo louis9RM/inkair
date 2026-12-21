@@ -277,3 +277,47 @@ body,
   font-size: 15px;
   cursor: pointer;
 }
+
+/* Diálogo de fórmulas */
+.dialogo-latex .campo {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  font: 15px ui-monospace, 'Cascadia Mono', 'DejaVu Sans Mono', monospace;
+  margin: 6px 0 4px;
+}
+.dialogo-latex textarea.campo {
+  resize: vertical;
+}
+.dialogo-latex .vista-formula {
+  min-height: 90px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  border: 1px solid #e9ecef;
+  border-radius: 10px;
+  background: #fdfdf8;
+  margin-bottom: 10px;
+}
+.dialogo-latex .botones {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.dialogo-latex button.secundario {
+  background: #f1f3f5;
+  color: #343a40;
+}
+.dialogo-latex button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.dialogo-latex .error {
+  color: #c92a2a;
+}
+.dialogo-latex .esperando {
+  color: #1971c2;
+  font-weight: 600;
+}

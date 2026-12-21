@@ -23,6 +23,8 @@ interface Props {
   totalHojas: number
   irAHoja: (i: number) => void
   nuevaHoja: () => void
+  haySeleccion: boolean
+  convertirLatex: () => void
   caraVisible: boolean
   alternarCara: () => void
   abrirAyuda: () => void
@@ -75,6 +77,15 @@ export function Barra(p: Props) {
           </button>
         ))}
       </span>
+
+      <span className="separador" />
+      <button
+        onClick={p.convertirLatex}
+        disabled={!p.haySeleccion}
+        title={p.haySeleccion ? 'Convertir lo seleccionado en fórmula LaTeX' : 'Selecciona con el mouse lo escrito a mano'}
+      >
+        ∑ LaTeX
+      </button>
 
       <span className="separador" />
       <span className="grupo" aria-label="Hojas">

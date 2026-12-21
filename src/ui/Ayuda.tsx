@@ -72,6 +72,10 @@ export function Ayuda({ cerrar }: { cerrar: () => void }) {
           <b>Bloque, flecha, línea y círculo:</b> clic donde empieza, mueve el dedo y suelta donde termina.
         </p>
         <p>
+          <b>∑ LaTeX:</b> selecciona con el mouse lo que escribiste a mano y pulsa <b>∑ LaTeX</b>: se convierte en una
+          fórmula limpia. Selecciona una fórmula y vuelve a pulsarlo para editarla. Usa una clave gratuita de Gemini.
+        </p>
+        <p>
           <b>Para clases online:</b> en Zoom o Meet comparte esta pestaña. Tu cara aparece en la burbuja (📷), así que no
           necesitas activar la cámara en Zoom.
         </p>

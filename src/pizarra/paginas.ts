@@ -2,11 +2,14 @@
 // Nada sale de su computadora.
 
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types'
+import type { BinaryFiles } from '@excalidraw/excalidraw/types'
 import type { Fondo } from './estilos'
 
 export interface Hoja {
   fondo: Fondo
   elementos: readonly ExcalidrawElement[]
+  /** Imágenes de la hoja (las fórmulas LaTeX son imágenes SVG). */
+  archivos?: BinaryFiles
 }
 
 export interface Cuaderno {
@@ -39,7 +42,13 @@ export function guardarCuaderno(c: Cuaderno): void {
   try {
     const limpio: Cuaderno = {
       actual: c.actual,
-      hojas: c.hojas.map((h) => ({ fondo: h.fondo, elementos: h.elementos.filter((el) => !el.isDeleted) })),
+      hojas: c.hojas.map((h) => {
+        const elementos = h.elementos.filter((el) => !el.isDeleted)
+        // Solo se guardan las imágenes que siguen en la hoja.
+        const usados = new Set(elementos.flatMap((el) => (el.type === 'image' && el.fileId ? [el.fileId] : [])))
+        const archivos = Object.fromEntries(Object.entries(h.archivos ?? {}).filter(([id]) => usados.has(id as never)))
+        return { fondo: h.fondo, elementos, archivos }
+      }),
     }
     localStorage.setItem(CLAVE, JSON.stringify(limpio))
   } catch (e) {
