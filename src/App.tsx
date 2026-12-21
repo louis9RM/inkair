@@ -23,8 +23,10 @@ import { Barra, type EstadoCamara } from './ui/Barra'
 import { BurbujaCamara } from './ui/BurbujaCamara'
 import { HojaCuaderno } from './ui/HojaCuaderno'
 import { Letrero } from './universidades/Letrero'
+import { ManoLapiz } from './ui/ManoLapiz'
 
 const CLAVE_AYUDA = 'inkair.ayudaVista'
+const CLAVE_MANO = 'inkair.manoLapiz'
 
 const editable = (t: EventTarget | null) =>
   t instanceof HTMLElement && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName))
@@ -50,6 +52,8 @@ export default function App() {
   const [ayuda, setAyuda] = useState(() => !localStorage.getItem(CLAVE_AYUDA))
   const [fino, setFino] = useState<Recuadro | null>(null)
   const [haySeleccion, setHaySeleccion] = useState(false)
+  const [manoActiva, setManoActiva] = useState(() => localStorage.getItem(CLAVE_MANO) !== '0')
+  const [lapizRaton, setLapizRaton] = useState(false)
   const [formula, setFormula] = useState<Seleccion | null>(null) // diálogo "Convertir a LaTeX"
 
   // ---------- Cámara y mano ----------
@@ -209,6 +213,8 @@ export default function App() {
       if (estadoApp.viewBackgroundColor !== 'transparent') {
         api?.updateScene({ appState: { viewBackgroundColor: 'transparent' }, captureUpdate: CaptureUpdateAction.NEVER })
       }
+      const esLapiz = estadoApp.activeTool.type === 'freedraw'
+      setLapizRaton((antes) => (antes === esLapiz ? antes : esLapiz))
       const marcados = Object.values(estadoApp.selectedElementIds).some(Boolean)
       setHaySeleccion((antes) => (antes === marcados ? antes : marcados))
       const v = getSceneVersion(elementos)
@@ -306,8 +312,17 @@ export default function App() {
           menu={menu}
           setMenu={cambiarMenu}
           fino={fino}
+          sinIconoLapiz={manoActiva}
         />
       )}
+
+      <ManoLapiz
+        activa={manoActiva}
+        modoAire={modoAire}
+        lapizAire={herramienta === 'lapiz' && !menu}
+        lapizRaton={lapizRaton}
+        dedo={dedo}
+      />
 
       <BurbujaCamara ref={videoRef} visible={caraVisible && estado.tipo === 'lista'} punta={puntaCamara} />
 
@@ -334,6 +349,13 @@ export default function App() {
         caraVisible={caraVisible}
         alternarCara={() => setCaraVisible((v) => !v)}
         abrirAyuda={() => setAyuda(true)}
+        manoActiva={manoActiva}
+        alternarMano={() =>
+          setManoActiva((v) => {
+            localStorage.setItem(CLAVE_MANO, v ? '0' : '1')
+            return !v
+          })
+        }
       />
 
       <Letrero />

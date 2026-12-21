@@ -76,6 +76,10 @@ export function Ayuda({ cerrar }: { cerrar: () => void }) {
           fórmula limpia. Selecciona una fórmula y vuelve a pulsarlo para editarla. Usa una clave gratuita de Gemini.
         </p>
         <p>
+          <b>✍️ Mano con lápiz:</b> al escribir con el lápiz aparece una mano que sostiene el lápiz; la punta marca dónde
+          sale el trazo. Se quita o pone con el botón ✍️.
+        </p>
+        <p>
           <b>Para clases online:</b> en Zoom o Meet comparte esta pestaña. Tu cara aparece en la burbuja (📷), así que no
           necesitas activar la cámara en Zoom.
         </p>

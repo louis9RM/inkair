@@ -12,6 +12,8 @@ online: reemplaza la tableta y el lápiz digital por la cámara de la laptop.
 - **∑ LaTeX**: selecciona lo escrito a mano y se convierte en una fórmula limpia (reconocimiento con
   Gemini, dibujo con MathJax). La fórmula se puede volver a editar. Requiere una clave gratuita de
   [Google AI Studio](https://aistudio.google.com/apikey); se guarda solo en tu navegador.
+- **✍️ Mano con lápiz**: al escribir aparece una mano que sostiene el lápiz (la punta marca el trazo); se quita con ✍️.
+- Letrero inferior con los escudos de universidades del Perú.
 - Hoja **cuadriculada, rayada o en blanco**, varias hojas, guardado automático en el navegador.
 - Burbuja con la cara del profesor dentro de la pizarra, lista para compartir en Zoom o Meet.
 - Todo corre en el navegador: **el video nunca sale de la computadora**.

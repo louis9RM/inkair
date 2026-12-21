@@ -28,6 +28,8 @@ interface Props {
   caraVisible: boolean
   alternarCara: () => void
   abrirAyuda: () => void
+  manoActiva: boolean
+  alternarMano: () => void
 }
 
 function textoEstado(e: EstadoCamara): string {
@@ -104,6 +106,9 @@ export function Barra(p: Props) {
       </span>
 
       <span className="separador" />
+      <button onClick={p.alternarMano} className={p.manoActiva ? 'activo' : ''} title="Mano con lápiz al escribir">
+        ✍️
+      </button>
       <button onClick={p.alternarCara} className={p.caraVisible ? 'activo' : ''} title="Mostrar u ocultar tu cara">
         📷
       </button>

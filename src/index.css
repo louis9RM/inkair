@@ -460,3 +460,27 @@ body,
 .burbuja-camara {
   bottom: calc(var(--alto-letrero) + 70px);
 }
+
+/* ===== Mano con lápiz que sigue al puntero ===== */
+.mano-lapiz-img {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transform: translate(-9999px, -9999px);
+  will-change: transform;
+  filter: drop-shadow(3px 6px 6px rgba(0, 0, 0, 0.35));
+  transition: opacity 0.12s ease;
+}
+.mano-lapiz-img.visible {
+  opacity: 1;
+}
+.mano-lapiz-img.presiona {
+  filter: brightness(0.93) drop-shadow(2px 3px 4px rgba(0, 0, 0, 0.45));
+}
+body.mano-lapiz .lienzo canvas.interactive {
+  cursor: none !important;
+}

@@ -29,6 +29,8 @@ interface Props {
   setMenu: (m: Punto | null) => void
   /** Recuadro de escritura fina, en píxeles de pantalla. */
   fino: Recuadro | null
+  /** La mano con lápiz ya marca la punta: no dibujar el ícono del lápiz. */
+  sinIconoLapiz: boolean
 }
 
 type Gesto =
@@ -233,6 +235,7 @@ export function CapaAire(props: Props) {
         ctx.stroke()
       }
       // Ícono de la herramienta junto al cursor.
+      if (h === 'lapiz' && p.current.sinIconoLapiz) return
       const icono = HERRAMIENTAS.find((x) => x.id === h)!.icono
       ctx.font = '600 18px system-ui, sans-serif'
       ctx.textBaseline = 'middle'
