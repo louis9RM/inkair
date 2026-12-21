@@ -11,6 +11,8 @@ export type EstadoCamara =
 interface Props {
   modoAire: boolean
   alternarAire: () => void
+  fino: boolean
+  alternarFino: () => void
   estado: EstadoCamara
   herramienta: Herramienta
   colorIndice: number
@@ -59,6 +61,9 @@ export function Barra(p: Props) {
             <span className="punto" style={{ background: c.hex }} />
             {h.icono} {h.nombre} · {c.nombre} · <small>{GROSORES[p.grosorIndice].nombre}</small>
           </span>
+          <button className={p.fino ? 'activo' : ''} onClick={p.alternarFino} title="Escritura fina: letras de tamaño normal (Z)">
+            🔍 Fina
+          </button>
         </>
       )}
 

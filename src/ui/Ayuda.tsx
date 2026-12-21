@@ -28,6 +28,15 @@ export function Ayuda({ cerrar }: { cerrar: () => void }) {
             </tr>
             <tr>
               <td>
+                <kbd>Z</kbd> Escritura fina
+              </td>
+              <td>
+                Aparece un recuadro donde está tu dedo: mueves la mano igual de grande, pero las letras salen de tamaño
+                normal y sin temblor. Pulsa <kbd>Z</kbd> otra vez para quitarlo y llévalo a otro lugar.
+              </td>
+            </tr>
+            <tr>
+              <td>
                 <kbd>Ctrl</kbd>+<kbd>Z</kbd>
               </td>
               <td>Deshacer</td>

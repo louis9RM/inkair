@@ -6,6 +6,7 @@
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Senal } from '../mano/senal'
+import type { Recuadro } from '../mano/zona'
 import { COLORES, GROSORES, HERRAMIENTAS, type Herramienta } from '../pizarra/estilos'
 import type { PizarraApi, Punto } from '../pizarra/pizarraApi'
 import { MenuCircular, RADIO_MENU, opcionEn, type OpcionMenu } from './MenuCircular'
@@ -26,6 +27,8 @@ interface Props {
   cambiarColor: (paso: number) => void
   menu: Punto | null
   setMenu: (m: Punto | null) => void
+  /** Recuadro de escritura fina, en píxeles de pantalla. */
+  fino: Recuadro | null
 }
 
 type Gesto =
@@ -185,6 +188,25 @@ export function CapaAire(props: Props) {
         dibujarFigura(ctx, p.current.herramienta, g.inicio, g.fin, color, grosor)
       }
 
+      // Recuadro de escritura fina.
+      const r = p.current.fino
+      if (r) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+        ctx.beginPath()
+        ctx.roundRect(r.x, r.y, r.ancho, r.alto, 10)
+        ctx.fillStyle = 'rgba(25,113,194,0.05)'
+        ctx.fill()
+        ctx.setLineDash([8, 6])
+        ctx.lineWidth = 1.5
+        ctx.strokeStyle = 'rgba(25,113,194,0.7)'
+        ctx.stroke()
+        ctx.setLineDash([])
+        ctx.font = '600 12px system-ui, sans-serif'
+        ctx.textBaseline = 'bottom'
+        ctx.fillStyle = 'rgba(25,113,194,0.85)'
+        ctx.fillText('🔍 Escritura fina (Z)', r.x + 8, r.y - 4)
+      }
+
       // Cursor del dedo en píxeles de pantalla.
       const q = pantalla.current
       if (!q || p.current.menu) return
@@ -235,7 +257,7 @@ export function CapaAire(props: Props) {
   // Cambios de herramienta, color o menú: redibujar el cursor.
   useEffect(() => {
     sucio.current = true
-  }, [props.herramienta, props.colorIndice, props.grosorIndice, menu])
+  }, [props.herramienta, props.colorIndice, props.grosorIndice, menu, props.fino])
 
   // ---- Eventos del mouse ----
   const alPresionar = (e: React.MouseEvent) => {
@@ -288,6 +310,7 @@ export function CapaAire(props: Props) {
           herramienta={props.herramienta}
           colorIndice={props.colorIndice}
           grosorIndice={props.grosorIndice}
+          fino={!!props.fino}
         />
       )}
     </div>

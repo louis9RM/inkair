@@ -8,6 +8,7 @@ export type OpcionMenu =
   | { tipo: 'color'; indice: number }
   | { tipo: 'grosor' }
   | { tipo: 'deshacer' }
+  | { tipo: 'fina' }
   | { tipo: 'cerrar' }
 
 const R_CENTRO = 42
@@ -20,6 +21,7 @@ type Sector = { opcion: OpcionMenu; icono: string; texto: string; color?: string
 const EXTERIOR: Sector[] = [
   ...HERRAMIENTAS.map((h) => ({ opcion: { tipo: 'herramienta', id: h.id } as OpcionMenu, icono: h.icono, texto: h.nombre })),
   { opcion: { tipo: 'grosor' }, icono: '≡', texto: 'Grosor' },
+  { opcion: { tipo: 'fina' }, icono: '🔍', texto: 'Fina' },
   { opcion: { tipo: 'deshacer' }, icono: '↶', texto: 'Deshacer' },
 ]
 
@@ -72,15 +74,17 @@ interface Props {
   herramienta: Herramienta
   colorIndice: number
   grosorIndice: number
+  fino: boolean
 }
 
-export function MenuCircular({ x, y, apuntada, herramienta, colorIndice, grosorIndice }: Props) {
+export function MenuCircular({ x, y, apuntada, herramienta, colorIndice, grosorIndice, fino }: Props) {
   const anillo = (sectores: Sector[], r1: number, r2: number) =>
     sectores.map((s, i) => {
       const c = centroSector((r1 + r2) / 2, i, sectores.length)
       const actual =
         (s.opcion.tipo === 'herramienta' && s.opcion.id === herramienta) ||
-        (s.opcion.tipo === 'color' && s.opcion.indice === colorIndice)
+        (s.opcion.tipo === 'color' && s.opcion.indice === colorIndice) ||
+        (s.opcion.tipo === 'fina' && fino)
       const texto = s.opcion.tipo === 'grosor' ? GROSORES[grosorIndice].nombre : s.texto
       return (
         <g key={i} className={`sector${igual(apuntada, s.opcion) ? ' apuntado' : ''}${actual ? ' actual' : ''}`}>

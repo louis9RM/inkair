@@ -13,7 +13,7 @@ import type { OpcionMenu } from './aire/MenuCircular'
 import { FiltroPunto } from './mano/filtroOneEuro'
 import { SeguidorMano, type Punta } from './mano/seguidorMano'
 import { Senal } from './mano/senal'
-import { camaraAPantalla } from './mano/zona'
+import { aRecuadro, camaraAPantalla, recuadroEn, type Recuadro } from './mano/zona'
 import { COLORES, GROSORES, HERRAMIENTAS, type Fondo, type Herramienta } from './pizarra/estilos'
 import { cargarCuaderno, guardarCuaderno, hojaNueva } from './pizarra/paginas'
 import { PizarraApi, type Punto } from './pizarra/pizarraApi'
@@ -46,6 +46,7 @@ export default function App() {
   const [totalHojas, setTotalHojas] = useState(inicio.hojas.length)
   const [caraVisible, setCaraVisible] = useState(true)
   const [ayuda, setAyuda] = useState(() => !localStorage.getItem(CLAVE_AYUDA))
+  const [fino, setFino] = useState<Recuadro | null>(null)
 
   // ---------- Cámara y mano ----------
   const dedo = useMemo(() => new Senal<Punto | null>(), [])
@@ -54,6 +55,11 @@ export default function App() {
   const seguidor = useRef<SeguidorMano | null>(null)
   const filtro = useRef(new FiltroPunto())
   const hayMano = useRef(false)
+  const finoRef = useRef<Recuadro | null>(null) // recuadro de escritura fina (leído ~30 veces por segundo)
+  const ultimoDedo = useRef<Punto | null>(null) // dedo en pantalla completa, antes del recuadro
+  // Con el menú abierto en escritura fina, la mano se mueve a escala completa desde donde se abrió
+  // (si no, las opciones fuera del recuadro serían inalcanzables).
+  const anclaMenu = useRef<{ cursor: Punto; dedo: Punto } | null>(null)
   const aireActivo = useRef(false)
   useEffect(() => {
     aireActivo.current = modoAire
@@ -68,11 +74,18 @@ export default function App() {
       }
       if (!punta) {
         filtro.current.reiniciar()
+        ultimoDedo.current = null
         dedo.emitir(null)
         return
       }
-      const s = camaraAPantalla(punta.x, punta.y, window.innerWidth, window.innerHeight)
-      dedo.emitir(filtro.current.filtrar(s.x, s.y, tiempoMs / 1000))
+      const w = window.innerWidth
+      const h = window.innerHeight
+      const s = camaraAPantalla(punta.x, punta.y, w, h)
+      const f = filtro.current.filtrar(s.x, s.y, tiempoMs / 1000)
+      ultimoDedo.current = f
+      const a = anclaMenu.current
+      if (a) dedo.emitir({ x: a.cursor.x + f.x - a.dedo.x, y: a.cursor.y + f.y - a.dedo.y })
+      else dedo.emitir(finoRef.current ? aRecuadro(f, finoRef.current, w, h) : f)
     },
     [dedo, puntaCamara],
   )
@@ -98,6 +111,7 @@ export default function App() {
   const alternarAire = useCallback(() => {
     const ahora = !aireActivo.current
     aireActivo.current = ahora
+    anclaMenu.current = null
     setMenu(null)
     setModoAire(ahora)
     if (ahora) {
@@ -105,10 +119,29 @@ export default function App() {
       else seguidor.current.reanudar()
     } else {
       seguidor.current?.pausar()
+      finoRef.current = null
+      setFino(null)
     }
   }, [encenderCamara])
 
   useEffect(() => () => seguidor.current?.detener(), [])
+
+  /** Activa o quita el recuadro de escritura fina donde está el dedo. */
+  const alternarFino = useCallback(() => {
+    const w = window.innerWidth
+    const h = window.innerHeight
+    const r = finoRef.current ? null : recuadroEn(ultimoDedo.current ?? { x: w / 2, y: h / 2 }, w, h)
+    finoRef.current = r
+    setFino(r)
+    if (ultimoDedo.current) dedo.emitir(r ? aRecuadro(ultimoDedo.current, r, w, h) : ultimoDedo.current)
+  }, [dedo])
+
+  const cambiarMenu = useCallback((m: Punto | null) => {
+    const r = finoRef.current
+    const f = ultimoDedo.current
+    anclaMenu.current = m && r && f ? { cursor: aRecuadro(f, r, window.innerWidth, window.innerHeight), dedo: f } : null
+    setMenu(m)
+  }, [])
 
   // ---------- Herramientas ----------
   const cambiarColor = useCallback((paso: number) => {
@@ -121,8 +154,9 @@ export default function App() {
       else if (o.tipo === 'color') setColorIndice(o.indice)
       else if (o.tipo === 'grosor') setGrosorIndice((i) => (i + 1) % GROSORES.length)
       else if (o.tipo === 'deshacer') pizarra?.deshacer()
+      else if (o.tipo === 'fina') alternarFino()
     },
-    [pizarra],
+    [pizarra, alternarFino],
   )
 
   useEffect(() => {
@@ -136,7 +170,8 @@ export default function App() {
       if (!aireActivo.current || e.ctrlKey || e.metaKey || e.altKey) return
       const tecla = e.key.toUpperCase()
       let usada = true
-      if (e.key === 'Escape') setMenu(null)
+      if (e.key === 'Escape') cambiarMenu(null)
+      else if (tecla === 'Z') alternarFino()
       else if (tecla >= '1' && tecla <= String(COLORES.length)) setColorIndice(Number(tecla) - 1)
       else if (tecla === 'G') setGrosorIndice((i) => (i + 1) % GROSORES.length)
       else {
@@ -152,7 +187,7 @@ export default function App() {
     }
     window.addEventListener('keydown', alTeclear, true)
     return () => window.removeEventListener('keydown', alTeclear, true)
-  }, [alternarAire])
+  }, [alternarAire, alternarFino, cambiarMenu])
 
   // ---------- Hojas del cuaderno ----------
   const versionGuardada = useRef(-1)
@@ -263,7 +298,8 @@ export default function App() {
           elegir={elegir}
           cambiarColor={cambiarColor}
           menu={menu}
-          setMenu={setMenu}
+          setMenu={cambiarMenu}
+          fino={fino}
         />
       )}
 
@@ -272,6 +308,8 @@ export default function App() {
       <Barra
         modoAire={modoAire}
         alternarAire={alternarAire}
+        fino={!!fino}
+        alternarFino={alternarFino}
         estado={estado}
         herramienta={herramienta}
         colorIndice={colorIndice}
