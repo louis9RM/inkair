@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react'
 import type { Punto } from '../pizarra/pizarraApi'
 import type { Senal } from '../mano/senal'
 
-const TAMANO = 200 // ancho en pantalla (px)
+const TAMANO = 400 // ancho en pantalla (px)
 const PUNTA = { x: (127 / 1254) * TAMANO, y: (166 / 1254) * TAMANO } // punta del lápiz en la imagen
 
 interface Props {
