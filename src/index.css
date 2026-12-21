@@ -1,0 +1,279 @@
+:root {
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: #1e1e1e;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.inkair {
+  position: fixed;
+  inset: 0;
+}
+
+/* Hoja de cuaderno detrás; Excalidraw encima con fondo transparente. */
+.hoja-cuaderno {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+.lienzo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.lienzo .excalidraw {
+  --color-surface-lowest: transparent;
+}
+
+/* Capa del dedo: atrapa el mouse mientras se escribe en el aire. */
+.capa-aire {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  cursor: none;
+  user-select: none;
+}
+.capa-aire canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Menú circular */
+.menu-circular {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.18));
+}
+.menu-circular .sector path,
+.menu-circular .sector circle {
+  fill: rgba(255, 255, 255, 0.96);
+  stroke: #dee2e6;
+  stroke-width: 1.5;
+}
+.menu-circular .sector.actual path {
+  fill: #e7f0fd;
+}
+.menu-circular .sector.apuntado path,
+.menu-circular .sector.apuntado circle {
+  fill: #ffe066;
+  stroke: #f08c00;
+  stroke-width: 2.5;
+}
+.menu-circular text {
+  text-anchor: middle;
+  dominant-baseline: middle;
+  fill: #343a40;
+}
+.menu-circular .icono {
+  font-size: 22px;
+}
+.menu-circular .texto {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Burbuja de la cámara */
+.burbuja-camara {
+  position: absolute;
+  right: 16px;
+  bottom: 70px;
+  width: 256px;
+  aspect-ratio: 16 / 9;
+  z-index: 20;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #212529;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  border: 3px solid #fff;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.burbuja-camara video,
+.burbuja-camara canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.burbuja-camara video {
+  transform: scaleX(-1); /* espejo, como se ve uno mismo */
+}
+
+/* Barra inferior */
+/* Entre los controles de zoom de Excalidraw (izquierda) y su botón de ayuda (derecha). */
+.barra {
+  position: absolute;
+  left: 250px;
+  right: 72px;
+  width: fit-content;
+  margin: 0 auto;
+  bottom: 14px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.barra button {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+.barra button:hover:not(:disabled) {
+  background: #f1f3f5;
+}
+.barra button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.barra button.activo {
+  background: #e7f0fd;
+  border-color: #4dabf7;
+}
+.barra .boton-aire {
+  font-weight: 600;
+  padding: 0 14px;
+}
+.barra .boton-aire.activo {
+  background: #1971c2;
+  border-color: #1971c2;
+  color: #fff;
+}
+.barra .grupo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.barra .separador {
+  width: 1px;
+  height: 24px;
+  background: #dee2e6;
+}
+.barra .hoja {
+  min-width: 70px;
+  text-align: center;
+}
+.barra .estado {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #ebfbee;
+  color: #2b8a3e;
+}
+.barra .estado.sin-mano,
+.barra .estado-cargando {
+  background: #fff9db;
+  color: #e67700;
+}
+.barra .estado-error {
+  background: #fff5f5;
+  color: #c92a2a;
+  white-space: normal;
+  max-width: 360px;
+}
+.barra small {
+  color: #868e96;
+}
+.barra .actual {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.punto {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+/* Ayuda */
+.ayuda-fondo {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+}
+.ayuda {
+  width: min(620px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  background: #fff;
+  border-radius: 14px;
+  padding: 22px 26px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.ayuda h2 {
+  margin: 0 0 10px;
+}
+.ayuda ol {
+  padding-left: 20px;
+}
+.ayuda table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 12px;
+}
+.ayuda td {
+  border-top: 1px solid #e9ecef;
+  padding: 6px 4px;
+  vertical-align: top;
+}
+.ayuda td:first-child {
+  width: 140px;
+  font-weight: 600;
+}
+.color-ayuda {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 12px;
+}
+.ayuda kbd {
+  border: 1px solid #ced4da;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0 5px;
+  font-size: 13px;
+  background: #f8f9fa;
+}
+.ayuda .nota {
+  color: #495057;
+  font-size: 14px;
+}
+.ayuda button {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #1971c2;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}

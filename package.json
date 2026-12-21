@@ -1,0 +1,33 @@
+{
+  "name": "inkair",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/copiar-mediapipe.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/copiar-mediapipe.mjs",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "0.18.1",
+    "@mediapipe/tasks-vision": "1.5.0",
+    "fractional-indexing": "3.2.0",
+    "perfect-freehand": "1.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.98.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5"
+  },
+  "description": "Pizarra para escribir en el aire con el dedo frente a la cámara",
+  "license": "MIT"
+}
