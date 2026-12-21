@@ -28,6 +28,7 @@ interface Props {
   caraVisible: boolean
   alternarCara: () => void
   abrirAyuda: () => void
+  abrirFijas: () => void
   manoActiva: boolean
   alternarMano: () => void
 }
@@ -87,6 +88,10 @@ export function Barra(p: Props) {
         title={p.haySeleccion ? 'Convertir lo seleccionado en fórmula LaTeX' : 'Selecciona con el mouse lo escrito a mano'}
       >
         ∑ LaTeX
+      </button>
+
+      <button className="boton-fijas" onClick={p.abrirFijas} title="Pedir una fija (F4)">
+        🎯 Fijas
       </button>
 
       <span className="separador" />

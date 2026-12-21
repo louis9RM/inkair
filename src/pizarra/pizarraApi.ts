@@ -262,6 +262,25 @@ export class PizarraApi {
     })
   }
 
+  /** Imagen en el centro de la vista (p. ej. la figura de una fija), seleccionada para moverla. */
+  insertarImagen(dataURL: string, ancho: number, alto: number): void {
+    const fileId = crypto.randomUUID()
+    this.api.addFiles([{ id: fileId, dataURL, mimeType: 'image/svg+xml', created: Date.now() } as BinaryFileData])
+    const { scrollX, scrollY, zoom, width, height } = this.api.getAppState()
+    const cx = width / 2 / zoom.value - scrollX
+    const cy = height / 2 / zoom.value - scrollY
+    const [imagen] = convertToExcalidrawElements([
+      { type: 'image', fileId: fileId as BinaryFileData['id'], x: cx - ancho / 2, y: cy - alto / 2, width: ancho, height: alto },
+    ])
+    const actuales = this.api.getSceneElementsIncludingDeleted()
+    const [indice] = generateNKeysBetween(actuales.length ? actuales[actuales.length - 1].index : null, null, 1)
+    this.api.updateScene({
+      elements: [...actuales, { ...imagen, index: indice as FractionalIndex }],
+      appState: { selectedElementIds: { [imagen.id]: true } },
+      captureUpdate: CaptureUpdateAction.IMMEDIATELY,
+    })
+  }
+
   // ---------- Lectura (para el agente) ----------
 
   leerHoja(): ElementoResumen[] {

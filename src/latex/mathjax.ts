@@ -36,3 +36,11 @@ export function texASvg(latex: string): SvgFormula {
   const altoEx = parseFloat(svg.match(/height="([\d.]+)ex"/)?.[1] ?? '0')
   return { svg, anchoEx, altoEx, error }
 }
+
+/** Fórmula dentro de un texto (modo en línea): SVG que se alinea con la letra. */
+export function texEnLinea(latex: string): string {
+  const nodo = documento.convert(latex, { display: false })
+  const html = adaptador.outerHTML(nodo)
+  if (html.includes('data-mjx-error')) return ''
+  return html.match(/<svg[\s\S]*<\/svg>/)?.[0] ?? ''
+}

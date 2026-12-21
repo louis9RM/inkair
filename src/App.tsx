@@ -24,6 +24,7 @@ import { BurbujaCamara } from './ui/BurbujaCamara'
 import { HojaCuaderno } from './ui/HojaCuaderno'
 import { Letrero } from './universidades/Letrero'
 import { ManoLapiz } from './ui/ManoLapiz'
+import { PanelFijas } from './fijas/PanelFijas'
 
 const CLAVE_AYUDA = 'inkair.ayudaVista'
 const CLAVE_MANO = 'inkair.manoLapiz'
@@ -54,6 +55,7 @@ export default function App() {
   const [haySeleccion, setHaySeleccion] = useState(false)
   const [manoActiva, setManoActiva] = useState(() => localStorage.getItem(CLAVE_MANO) !== '0')
   const [lapizRaton, setLapizRaton] = useState(false)
+  const [buscarFija, setBuscarFija] = useState(false)
   const [formula, setFormula] = useState<Seleccion | null>(null) // diálogo "Convertir a LaTeX"
 
   // ---------- Cámara y mano ----------
@@ -171,6 +173,11 @@ export default function App() {
       if (e.key === 'F2') {
         e.preventDefault()
         alternarAire()
+        return
+      }
+      if (e.key === 'F4') {
+        e.preventDefault()
+        setBuscarFija((b) => !b)
         return
       }
       if (!aireActivo.current || e.ctrlKey || e.metaKey || e.altKey) return
@@ -349,6 +356,7 @@ export default function App() {
         caraVisible={caraVisible}
         alternarCara={() => setCaraVisible((v) => !v)}
         abrirAyuda={() => setAyuda(true)}
+        abrirFijas={() => setBuscarFija((b) => !b)}
         manoActiva={manoActiva}
         alternarMano={() =>
           setManoActiva((v) => {
@@ -357,6 +365,8 @@ export default function App() {
           })
         }
       />
+
+      <PanelFijas abierto={buscarFija} cerrar={() => setBuscarFija(false)} pizarra={pizarra} />
 
       <Letrero />
 
