@@ -38,7 +38,7 @@ export function aRecuadro(p: { x: number; y: number }, r: Recuadro, ancho: numbe
 }
 
 /** Alto del letrero inferior (igual a --alto-letrero en index.css). */
-export const ALTO_LETRERO = 64
+export const ALTO_LETRERO = 128
 
 /** Área donde se escribe: toda la ventana menos el letrero de abajo. */
 export const areaPizarra = () => ({ ancho: window.innerWidth, alto: Math.max(1, window.innerHeight - ALTO_LETRERO) })

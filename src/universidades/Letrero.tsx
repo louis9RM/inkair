@@ -34,7 +34,7 @@ export function Letrero() {
         <small>ADMISIÓN</small>
       </div>
       <div className="letrero-mascara">
-        <div className="letrero-pista" style={{ animationDuration: `${lista.length * 2.4}s` }}>
+        <div className="letrero-pista" style={{ animationDuration: `${lista.length * 4}s` }}>
           {[0, 1].map((copia) => (
             <span key={copia} className="letrero-copia" aria-hidden={copia === 1}>
               {lista.map((u) => (
