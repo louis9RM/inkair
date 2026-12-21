@@ -39,7 +39,7 @@ export function Ayuda({ cerrar }: { cerrar: () => void }) {
               <td>
                 {COLORES.map((c, i) => (
                   <span key={c.hex} className="color-ayuda">
-                    <span className="punto" style={{ background: c.hex }} /> {i + 1} {c.uso}
+                    <span className="punto" style={{ background: c.hex }} /> {i + 1} {c.nombre}
                   </span>
                 ))}
               </td>

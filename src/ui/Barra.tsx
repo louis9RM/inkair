@@ -57,7 +57,7 @@ export function Barra(p: Props) {
         <>
           <span className="actual" title="Herramienta, color y grosor actuales (clic derecho: menú; rueda: color)">
             <span className="punto" style={{ background: c.hex }} />
-            {h.icono} {h.nombre} · {c.uso} · <small>{GROSORES[p.grosorIndice].nombre}</small>
+            {h.icono} {h.nombre} · {c.nombre} · <small>{GROSORES[p.grosorIndice].nombre}</small>
           </span>
         </>
       )}

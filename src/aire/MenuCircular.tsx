@@ -26,7 +26,7 @@ const EXTERIOR: Sector[] = [
 const INTERIOR: Sector[] = COLORES.map((c, i) => ({
   opcion: { tipo: 'color', indice: i },
   icono: '●',
-  texto: c.corto,
+  texto: c.nombre,
   color: c.hex,
 }))
 

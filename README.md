@@ -6,7 +6,7 @@ online: reemplaza la tableta y el lápiz digital por la cámara de la laptop.
 
 - La punta del **dedo índice** mueve el cursor; el **clic izquierdo del mouse** baja el lápiz.
 - **Rueda del mouse**: cambia de color. **Clic derecho**: menú circular junto al dedo.
-- Colores con significado en física: fuerzas, velocidad, aceleración, ángulos, resultado.
+- Seis colores libres (negro, rojo, azul, verde, naranja y morado) para usar en lo que quieras.
 - Figuras limpias: **bloque, flecha, línea y círculo** (clic donde empieza, suelta donde termina).
 - Hoja **cuadriculada, rayada o en blanco**, varias hojas, guardado automático en el navegador.
 - Burbuja con la cara del profesor dentro de la pizarra, lista para compartir en Zoom o Meet.
@@ -45,7 +45,7 @@ Abre en Chrome la dirección que aparece (por ejemplo `http://localhost:5173`), 
 | Rueda del mouse | Cambiar de color |
 | Clic derecho | Menú circular: apunta con el dedo y haz clic izquierdo |
 | `F2` | Activar o desactivar la escritura en el aire |
-| `1`–`6` | Cuerpos, Fuerzas, Velocidad, Aceleración, Ángulos, Resultado |
+| `1`–`6` | Negro, Rojo, Azul, Verde, Naranja, Morado |
 | `P` `R` `F` `L` `C` `E` | Lápiz, Bloque, Flecha, Línea, Círculo, Borrador |
 | `G` | Grosor (fino, medio, grueso) |
 | `Ctrl+Z` | Deshacer |
