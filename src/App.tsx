@@ -13,7 +13,7 @@ import type { OpcionMenu } from './aire/MenuCircular'
 import { FiltroPunto } from './mano/filtroOneEuro'
 import { SeguidorMano, type Punta } from './mano/seguidorMano'
 import { Senal } from './mano/senal'
-import { aRecuadro, camaraAPantalla, recuadroEn, type Recuadro } from './mano/zona'
+import { aRecuadro, areaPizarra, camaraAPantalla, recuadroEn, type Recuadro } from './mano/zona'
 import { COLORES, GROSORES, HERRAMIENTAS, type Fondo, type Herramienta } from './pizarra/estilos'
 import { cargarCuaderno, guardarCuaderno, hojaNueva } from './pizarra/paginas'
 import { DialogoLatex } from './latex/DialogoLatex'
@@ -22,6 +22,7 @@ import { Ayuda } from './ui/Ayuda'
 import { Barra, type EstadoCamara } from './ui/Barra'
 import { BurbujaCamara } from './ui/BurbujaCamara'
 import { HojaCuaderno } from './ui/HojaCuaderno'
+import { Letrero } from './universidades/Letrero'
 
 const CLAVE_AYUDA = 'inkair.ayudaVista'
 
@@ -81,8 +82,7 @@ export default function App() {
         dedo.emitir(null)
         return
       }
-      const w = window.innerWidth
-      const h = window.innerHeight
+      const { ancho: w, alto: h } = areaPizarra()
       const s = camaraAPantalla(punta.x, punta.y, w, h)
       const f = filtro.current.filtrar(s.x, s.y, tiempoMs / 1000)
       ultimoDedo.current = f
@@ -131,8 +131,7 @@ export default function App() {
 
   /** Activa o quita el recuadro de escritura fina donde está el dedo. */
   const alternarFino = useCallback(() => {
-    const w = window.innerWidth
-    const h = window.innerHeight
+    const { ancho: w, alto: h } = areaPizarra()
     const r = finoRef.current ? null : recuadroEn(ultimoDedo.current ?? { x: w / 2, y: h / 2 }, w, h)
     finoRef.current = r
     setFino(r)
@@ -142,7 +141,7 @@ export default function App() {
   const cambiarMenu = useCallback((m: Punto | null) => {
     const r = finoRef.current
     const f = ultimoDedo.current
-    anclaMenu.current = m && r && f ? { cursor: aRecuadro(f, r, window.innerWidth, window.innerHeight), dedo: f } : null
+    anclaMenu.current = m && r && f ? { cursor: aRecuadro(f, r, areaPizarra().ancho, areaPizarra().alto), dedo: f } : null
     setMenu(m)
   }, [])
 
@@ -336,6 +335,8 @@ export default function App() {
         alternarCara={() => setCaraVisible((v) => !v)}
         abrirAyuda={() => setAyuda(true)}
       />
+
+      <Letrero />
 
       {ayuda && <Ayuda cerrar={cerrarAyuda} />}
       {formula && pizarra && <DialogoLatex pizarra={pizarra} seleccion={formula} cerrar={() => setFormula(null)} />}

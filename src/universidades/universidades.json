@@ -1,0 +1,149 @@
+[
+ {
+  "sigla": "UNMSM",
+  "nombre": "Universidad Nacional Mayor de San Marcos",
+  "tipo": "publica",
+  "sede": "Lima",
+  "escudo": "escudos/unmsm.png"
+ },
+ {
+  "sigla": "UNI",
+  "nombre": "Universidad Nacional de Ingeniería",
+  "tipo": "publica",
+  "sede": "Lima",
+  "escudo": "escudos/uni.png"
+ },
+ {
+  "sigla": "UNFV",
+  "nombre": "Universidad Nacional Federico Villarreal",
+  "tipo": "publica",
+  "sede": "Lima",
+  "escudo": "escudos/unfv.png"
+ },
+ {
+  "sigla": "UNAC",
+  "nombre": "Universidad Nacional del Callao",
+  "tipo": "publica",
+  "sede": "Callao",
+  "escudo": "escudos/unac.png"
+ },
+ {
+  "sigla": "UNALM",
+  "nombre": "Universidad Nacional Agraria La Molina",
+  "tipo": "publica",
+  "sede": "Lima",
+  "escudo": "escudos/unalm.png"
+ },
+ {
+  "sigla": "UNE",
+  "nombre": "Universidad Nacional de Educación Enrique Guzmán y Valle",
+  "tipo": "publica",
+  "sede": "Lima",
+  "escudo": "escudos/une.png"
+ },
+ {
+  "sigla": "UNSA",
+  "nombre": "Universidad Nacional de San Agustín",
+  "tipo": "publica",
+  "sede": "Arequipa",
+  "escudo": "escudos/unsa.png"
+ },
+ {
+  "sigla": "UNSAAC",
+  "nombre": "Universidad Nacional San Antonio Abad del Cusco",
+  "tipo": "publica",
+  "sede": "Cusco",
+  "escudo": "escudos/unsaac.png"
+ },
+ {
+  "sigla": "UNT",
+  "nombre": "Universidad Nacional de Trujillo",
+  "tipo": "publica",
+  "sede": "Trujillo",
+  "escudo": "escudos/unt.png"
+ },
+ {
+  "sigla": "UNCP",
+  "nombre": "Universidad Nacional del Centro del Perú",
+  "tipo": "publica",
+  "sede": "Huancayo",
+  "escudo": "escudos/uncp.png"
+ },
+ {
+  "sigla": "UNSCH",
+  "nombre": "Universidad Nacional de San Cristóbal de Huamanga",
+  "tipo": "publica",
+  "sede": "Ayacucho",
+  "escudo": "escudos/unsch.png"
+ },
+ {
+  "sigla": "PUCP",
+  "nombre": "Pontificia Universidad Católica del Perú",
+  "tipo": "privada",
+  "sede": "Lima",
+  "escudo": "escudos/pucp.png"
+ },
+ {
+  "sigla": "UPCH",
+  "nombre": "Universidad Peruana Cayetano Heredia",
+  "tipo": "privada",
+  "sede": "Lima",
+  "escudo": "escudos/upch.png"
+ },
+ {
+  "sigla": "ULIMA",
+  "nombre": "Universidad de Lima",
+  "tipo": "privada",
+  "sede": "Lima",
+  "escudo": "escudos/ulima.png"
+ },
+ {
+  "sigla": "UP",
+  "nombre": "Universidad del Pacífico",
+  "tipo": "privada",
+  "sede": "Lima",
+  "escudo": "escudos/up.png"
+ },
+ {
+  "sigla": "USMP",
+  "nombre": "Universidad de San Martín de Porres",
+  "tipo": "privada",
+  "sede": "Lima",
+  "escudo": "escudos/usmp.png"
+ },
+ {
+  "sigla": "UPC",
+  "nombre": "Universidad Peruana de Ciencias Aplicadas",
+  "tipo": "privada",
+  "sede": "Lima",
+  "escudo": "escudos/upc.png"
+ },
+ {
+  "sigla": "USIL",
+  "nombre": "Universidad San Ignacio de Loyola",
+  "tipo": "privada",
+  "sede": "Lima",
+  "escudo": "escudos/usil.png"
+ },
+ {
+  "sigla": "UTP",
+  "nombre": "Universidad Tecnológica del Perú",
+  "tipo": "privada",
+  "sede": "Lima",
+  "escudo": "escudos/utp.png"
+ },
+ {
+  "sigla": "UCV",
+  "nombre": "Universidad César Vallejo",
+  "tipo": "privada",
+  "sede": "Trujillo",
+  "escudo": "escudos/ucv.png"
+ },
+ {
+  "sigla": "UPN",
+  "nombre": "Universidad Privada del Norte",
+  "tipo": "privada",
+  "sede": "Trujillo",
+  "escudo": "escudos/upn.png"
+ }
+]

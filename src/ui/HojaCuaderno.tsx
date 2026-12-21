@@ -17,8 +17,8 @@ export function HojaCuaderno({ api, fondo }: { api: ExcalidrawImperativeAPI | nu
     const canvas = ref.current!
     const pintar = () => {
       const dpr = window.devicePixelRatio || 1
-      const w = window.innerWidth
-      const h = window.innerHeight
+      const w = canvas.clientWidth
+      const h = canvas.clientHeight
       if (canvas.width !== Math.round(w * dpr)) canvas.width = Math.round(w * dpr)
       if (canvas.height !== Math.round(h * dpr)) canvas.height = Math.round(h * dpr)
       const ctx = canvas.getContext('2d')!

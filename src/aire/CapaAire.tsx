@@ -6,7 +6,7 @@
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Senal } from '../mano/senal'
-import type { Recuadro } from '../mano/zona'
+import { areaPizarra, type Recuadro } from '../mano/zona'
 import { COLORES, GROSORES, HERRAMIENTAS, type Herramienta } from '../pizarra/estilos'
 import type { PizarraApi, Punto } from '../pizarra/pizarraApi'
 import { MenuCircular, RADIO_MENU, opcionEn, type OpcionMenu } from './MenuCircular'
@@ -162,8 +162,8 @@ export function CapaAire(props: Props) {
       const canvas = canvasRef.current
       if (!canvas) return
       const dpr = window.devicePixelRatio || 1
-      const ancho = Math.round(window.innerWidth * dpr)
-      const alto = Math.round(window.innerHeight * dpr)
+      const ancho = Math.round(canvas.clientWidth * dpr)
+      const alto = Math.round(canvas.clientHeight * dpr)
       if (canvas.width !== ancho || canvas.height !== alto) {
         canvas.width = ancho
         canvas.height = alto
@@ -268,8 +268,8 @@ export function CapaAire(props: Props) {
         setMenu(null)
       } else if (pantalla.current && !boton.current) {
         const m = {
-          x: Math.min(Math.max(pantalla.current.x, RADIO_MENU), window.innerWidth - RADIO_MENU),
-          y: Math.min(Math.max(pantalla.current.y, RADIO_MENU), window.innerHeight - RADIO_MENU),
+          x: Math.min(Math.max(pantalla.current.x, RADIO_MENU), areaPizarra().ancho - RADIO_MENU),
+          y: Math.min(Math.max(pantalla.current.y, RADIO_MENU), areaPizarra().alto - RADIO_MENU),
         }
         setApuntada(opcionEn(pantalla.current.x - m.x, pantalla.current.y - m.y))
         setMenu(m)
