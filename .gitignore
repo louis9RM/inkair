@@ -25,3 +25,7 @@ dist-ssr
 
 # Generado por scripts/copiar-mediapipe.mjs
 public/mediapipe-wasm
+
+# Fijas: exámenes y datos locales (pesados, no se suben)
+fijas/examenes/
+fijas/datos/
