@@ -8,6 +8,7 @@ from pathlib import Path
 PLANTILLA = r"""\documentclass[border=4pt]{standalone}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb}
 \usepackage{tikz}
 \usepackage{circuitikz}
