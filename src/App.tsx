@@ -25,9 +25,11 @@ import { HojaCuaderno } from './ui/HojaCuaderno'
 import { Letrero } from './universidades/Letrero'
 import { ManoLapiz } from './ui/ManoLapiz'
 import { PanelFijas } from './fijas/PanelFijas'
+import { TrineoNavidad } from './navidad/TrineoNavidad'
 
 const CLAVE_AYUDA = 'inkair.ayudaVista'
 const CLAVE_MANO = 'inkair.manoLapiz'
+const CLAVE_NAVIDAD = 'inkair.navidad'
 
 const editable = (t: EventTarget | null) =>
   t instanceof HTMLElement && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName))
@@ -56,6 +58,7 @@ export default function App() {
   const [manoActiva, setManoActiva] = useState(() => localStorage.getItem(CLAVE_MANO) !== '0')
   const [lapizRaton, setLapizRaton] = useState(false)
   const [buscarFija, setBuscarFija] = useState(false)
+  const [navidad, setNavidad] = useState(() => localStorage.getItem(CLAVE_NAVIDAD) !== '0')
   const [formula, setFormula] = useState<Seleccion | null>(null) // diálogo "Convertir a LaTeX"
 
   // ---------- Cámara y mano ----------
@@ -357,6 +360,13 @@ export default function App() {
         alternarCara={() => setCaraVisible((v) => !v)}
         abrirAyuda={() => setAyuda(true)}
         abrirFijas={() => setBuscarFija((b) => !b)}
+        navidad={navidad}
+        alternarNavidad={() =>
+          setNavidad((v) => {
+            localStorage.setItem(CLAVE_NAVIDAD, v ? '0' : '1')
+            return !v
+          })
+        }
         manoActiva={manoActiva}
         alternarMano={() =>
           setManoActiva((v) => {
@@ -368,6 +378,7 @@ export default function App() {
 
       <PanelFijas abierto={buscarFija} cerrar={() => setBuscarFija(false)} pizarra={pizarra} />
 
+      {navidad && <TrineoNavidad />}
       <Letrero />
 
       {ayuda && <Ayuda cerrar={cerrarAyuda} />}

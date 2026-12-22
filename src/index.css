@@ -644,3 +644,14 @@ body.mano-lapiz .lienzo canvas.interactive {
     transform: rotate(360deg);
   }
 }
+
+/* ===== Trineo de Papá Noel (temporada) ===== */
+.trineo-navidad {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--alto-letrero) + 56px); /* vuela por encima de la barra de herramientas */
+  height: 230px;
+  z-index: 12; /* encima de la hoja, debajo de la barra y las tarjetas */
+  pointer-events: none;
+}

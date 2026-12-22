@@ -29,6 +29,8 @@ interface Props {
   alternarCara: () => void
   abrirAyuda: () => void
   abrirFijas: () => void
+  navidad: boolean
+  alternarNavidad: () => void
   manoActiva: boolean
   alternarMano: () => void
 }
@@ -111,6 +113,9 @@ export function Barra(p: Props) {
       </span>
 
       <span className="separador" />
+      <button onClick={p.alternarNavidad} className={p.navidad ? 'activo' : ''} title="Trineo de Papá Noel">
+        🎅
+      </button>
       <button onClick={p.alternarMano} className={p.manoActiva ? 'activo' : ''} title="Mano con lápiz al escribir">
         ✍️
       </button>
